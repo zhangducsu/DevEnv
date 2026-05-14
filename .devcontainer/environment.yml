@@ -1,0 +1,34 @@
+name: base
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.13
+  - pip
+  - r-base=4.5
+  - r-essentials
+  - r-tidyverse
+  - r-biocmanager
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - scipy
+  - jupyterlab
+  - jupyter
+  - biopython
+  - pysam
+  - cython
+  - numba
+  - pyarrow
+  - requests
+  - tqdm
+  - click
+  - ruff
+  - black
+  - isort
+  - pip:
+    - polars
+    - duckdb

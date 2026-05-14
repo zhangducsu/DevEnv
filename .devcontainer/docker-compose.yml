@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  bioinf-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bioinf-dev-container
+    volumes:
+      - ..:/workspace:cached
+      - bioinf-conda:/opt/conda
+      - bioinf-rust:/root/.cargo
+      - bioinf-rustup:/root/.rustup
+    ports:
+      - "8888:8888"  # Jupyter
+      - "8787:8787"  # RStudio Server
+    environment:
+      - TZ=Asia/Shanghai
+    networks:
+      - bioinf-network
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 16G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    restart: unless-stopped
+    command: sleep infinity
+
+volumes:
+  bioinf-conda:
+  bioinf-rust:
+  bioinf-rustup:
+
+networks:
+  bioinf-network:
+    driver: bridge

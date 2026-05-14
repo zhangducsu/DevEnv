@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  bioinf-dev:
+    image: bioinf-dev:v1.0
+    container_name: bioinf-dev-container
+    volumes:
+      - ..:/workspace:cached
+      - bioinf-conda:/opt/conda
+      - bioinf-rust:/root/.cargo
+      - bioinf-rustup:/root/.rustup
+    ports:
+      - "8888:8888"
+      - "8787:8787"
+    environment:
+      - TZ=Asia/Shanghai
+    networks:
+      - bioinf-network
+    restart: unless-stopped
+    command: sleep infinity
+
+volumes:
+  bioinf-conda:
+  bioinf-rust:
+  bioinf-rustup:
+
+networks:
+  bioinf-network:
+    driver: bridge
